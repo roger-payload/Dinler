@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+service_account.json
+state.json
+backups/
+meals.json
+# We keep meals.json usually? The user edited it a lot. 
+# Actually meals.json is the "database", maybe we should keep it committed if it's the starter set?
+# But if it changes locally and we don't want to push personal meals... 
+# For now, I will un-ignore meals.json because it seems core to the app structure (it needs a file to start).
+!meals.json
+
+# Ignore VS Code
+.vscode/
