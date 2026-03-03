@@ -10,15 +10,33 @@ app.secret_key = os.urandom(24)
 STATE_FILE = "state.json"
 
 # Default state structure
+# Default state structure
 DEFAULT_STATE = {
     "pantry_text": "",
-    "pantry_values": [], # Legacy mainly, but we can treat it as a list if we parse it. For now, text is primary.
-    "weekplan_text": "",
+    "pantry_values": [],
+    "weekplan_text": "", # Legacy (kept for migration logic if needed, or fallback)
+    "weekplan_structured": {}, # Key: DayName, Value: { "present": [], "note": "" }
     "current_menu": [],
-    "shopping_list": [] 
+    "shopping_list": [],
+    "weekly_inspiration": None
 }
 
 APP_STATE = DEFAULT_STATE.copy()
+FAMILY_CONFIG_FILE = "family_config.json"
+FAMILY_MEMBERS = []
+
+def load_family_config():
+    global FAMILY_MEMBERS
+    if os.path.exists(FAMILY_CONFIG_FILE):
+        try:
+            with open(FAMILY_CONFIG_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                FAMILY_MEMBERS = data.get("members", [])
+        except Exception as e:
+            print(f"Error loading family config: {e}")
+    else:
+        # Fallback default
+        FAMILY_MEMBERS = ["Person 1", "Person 2"]
 
 def save_state():
     try:
@@ -38,6 +56,7 @@ def load_from_disk():
         except Exception as e:
             print(f"Error loading state: {e}")
 
+load_family_config()
 load_from_disk()
 
 @app.route("/")
@@ -49,29 +68,109 @@ def index():
     # If pantry text is empty, we consider it empty
     pantry_empty = not APP_STATE["pantry_text"] or len(APP_STATE["pantry_text"].strip()) == 0
     
+    # Enrich menu items with weekplan data for display (icons etc)
+    # This avoids doing logic in Jinja
+    display_menu = []
+    
+    # Helper to clean day name matching (some mismatch potential with casing)
+    def get_wp_for_day(day_name):
+        # normalize
+        d_norm = day_name.strip().capitalize()
+        return APP_STATE.get("weekplan_structured", {}).get(d_norm, {"present": [], "note": ""})
+
+    for item in APP_STATE["current_menu"]:
+        wp_data = get_wp_for_day(item["day"])
+        item_copy = item.copy()
+        item_copy["who_present"] = wp_data.get("present", [])
+        item_copy["day_note"] = wp_data.get("note", "")
+        display_menu.append(item_copy)
+        
+    # If no menu yet, we pass empty
+    if not display_menu and APP_STATE["current_menu"]:
+        display_menu = APP_STATE["current_menu"] # fallback
+
     return render_template(
         "index.html", 
-        menu=APP_STATE["current_menu"], 
+        menu=display_menu, 
         weekplan=APP_STATE["weekplan_text"], 
         shopping_list=APP_STATE["shopping_list"],
         pantry_empty=pantry_empty,
-        today=today_name
+        today=today_name,
+        weekly_inspiration=APP_STATE.get("weekly_inspiration"),
+        family_members=FAMILY_MEMBERS # Pass to template maybe?
     )
+
+@app.route("/apply_inspiration", methods=["POST"])
+def apply_inspiration():
+    insp = APP_STATE.get("weekly_inspiration")
+    if not insp:
+        return jsonify({"error": "No inspiration found"}), 400
+    
+    day_index = insp.get("day_index")
+    meal_data = insp.get("meal")
+    
+    if day_index is None or not meal_data:
+        return jsonify({"error": "Invalid inspiration data"}), 400
+        
+    if "current_menu" not in APP_STATE or day_index < 0 or day_index >= len(APP_STATE["current_menu"]):
+        return jsonify({"error": "Day index out of range"}), 400
+        
+    # Update menu
+    current_day_obj = APP_STATE["current_menu"][day_index]
+    current_day_obj["meal"] = meal_data.get("name")
+    current_day_obj["ingredients"] = ", ".join(meal_data.get("ingredients", []))
+    current_day_obj["reasoning"] = "Valgt fra ukens inspirasjon! 💡"
+    current_day_obj["pantry_used"] = [] 
+    
+    save_state()
+    return jsonify({"status": "ok"})
 
 @app.route("/get_data", methods=["GET"])
 def get_data():
     """Returns raw text data for Settings modal."""
+    # Reload config in case it changed
+    load_family_config()
     return jsonify({
         "pantry_text": APP_STATE["pantry_text"],
-        "weekplan_text": APP_STATE["weekplan_text"]
+        "weekplan_text": APP_STATE["weekplan_text"],
+        "weekplan_structured": APP_STATE.get("weekplan_structured", {}),
+        "family_members": FAMILY_MEMBERS
     })
 
 @app.route("/update_data", methods=["POST"])
 def update_data():
-    """Updates pantry and weekplan text from local input."""
+    """Updates pantry and weekplan data from local input."""
     data = request.json
     APP_STATE["pantry_text"] = data.get("pantry_text", "")
-    APP_STATE["weekplan_text"] = data.get("weekplan_text", "")
+    
+    # Store the structured plan
+    APP_STATE["weekplan_structured"] = data.get("weekplan_structured", {})
+    
+    # Construct legacy weekplan_text for LLM compatibility (temporary or permanent adapter)
+    # Format: "Mandag: Person 1, Person 2. Note: ..."
+    lines = []
+    # Hardcoded sort order for days
+    sorter = ["Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag", "Søndag"]
+    
+    wp_struct = APP_STATE["weekplan_structured"]
+    
+    for day in sorter:
+        if day in wp_struct:
+            d_data = wp_struct[day]
+            present = d_data.get("present", [])
+            note = d_data.get("note", "")
+            
+            line = f"{day}: "
+            if present:
+                line += ", ".join(present) + " hjemme."
+            else:
+                line += "Ingen hjemme?"
+            
+            if note:
+                line += f" Notat: {note}"
+            lines.append(line)
+            
+    APP_STATE["weekplan_text"] = "\n".join(lines)
     
     # We update pantry_values list just in case (split by comma)
     APP_STATE["pantry_values"] = [x.strip() for x in APP_STATE["pantry_text"].split("\n") if x.strip()]
@@ -179,6 +278,7 @@ def generate_new_menu_logic():
     APP_STATE["current_menu"] = result.get("menu", [])
     raw_list = result.get("shopping_list", [])
     APP_STATE["shopping_list"] = [{"item": s, "checked": False} for s in raw_list]
+    APP_STATE["weekly_inspiration"] = result.get("weekly_inspiration")
     save_state()
 
 if __name__ == "__main__":

@@ -32,6 +32,15 @@
             await callEndpoint('/generate_menu');
         }
 
+        async function applyInspiration() {
+            if (!confirm('Er du sikker? Dette vil erstatte middagen for den dagen.')) return;
+            // Simple visual feedback
+            const btn = document.querySelector('.inspiration-banner button');
+            if (btn) { btn.textContent = 'Legger til...'; btn.disabled = true; }
+
+            await callEndpoint('/apply_inspiration');
+        }
+
         async function remixDay(day, button) {
             button.classList.add('loading');
             try {
@@ -142,6 +151,21 @@
             </header>
 
             {% if menu %}
+
+            <!-- Inspiration Section -->
+            {% if weekly_inspiration %}
+            <div class="inspiration-banner">
+                <div class="insp-icon">💡</div>
+                <div class="insp-content">
+                    <h3>Ukens Tips</h3>
+                    <p>{{ weekly_inspiration.text }}</p>
+                    <button class="secondary-btn small-btn" onclick="applyInspiration()">
+                        Planlegg {{ weekly_inspiration.meal.name }} på {{ weekly_inspiration.day }}
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+
             <div class="week-grid">
                 {% for item in menu %}
                 <div class="day-card {% if item.day == today %}current-day{% endif %}" id="day-{{ item.day }}">
@@ -156,6 +180,28 @@
                             title="Foreslå ny rett">↻</button>
                     </div>
                     <div class="meal-content">
+                        <!-- Presence Avatars -->
+                        {% if item.who_present %}
+                        <div class="presence-bar">
+                            {% for person in item.who_present %}
+                            {% set avatar_class = 'avatar' %}
+                            {% if 'Pappa' in person %}
+                            {% set avatar_class = 'avatar avatar-pappa' %}
+                            {% elif 'Mamma' in person %}
+                            {% set avatar_class = 'avatar avatar-mamma' %}
+                            {% else %}
+                            {% set avatar_class = 'avatar avatar-other' %}
+                            {% endif %}
+                            <div class="{{ avatar_class }}" title="{{ person }}">{{ person[0] }}</div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <!-- Day Note -->
+                        {% if item.day_note %}
+                        <div class="day-note-badge">📝 {{ item.day_note }}</div>
+                        {% endif %}
+
                         <h3 class="meal-name">{{ item.meal }}</h3>
                         <p class="ingredients">{{ item.ingredients }}</p>
                         <p class="reasoning"><em>{{ item.reasoning }}</em></p>
@@ -216,36 +262,9 @@
             </div>
 
             <div class="form-group">
-                <label>Ukeplan (Hvem er borte og hva skjer?)</label>
-                <div class="weekplan-inputs">
-                    <div class="day-input">
-                        <span class="day-label">Mandag</span>
-                        <input type="text" id="wp-mandag" placeholder="Eks: Roger borte, lite tid">
-                    </div>
-                    <div class="day-input">
-                        <span class="day-label">Tirsdag</span>
-                        <input type="text" id="wp-tirsdag" placeholder="">
-                    </div>
-                    <div class="day-input">
-                        <span class="day-label">Onsdag</span>
-                        <input type="text" id="wp-onsdag" placeholder="">
-                    </div>
-                    <div class="day-input">
-                        <span class="day-label">Torsdag</span>
-                        <input type="text" id="wp-torsdag" placeholder="">
-                    </div>
-                    <div class="day-input">
-                        <span class="day-label">Fredag</span>
-                        <input type="text" id="wp-fredag" placeholder="">
-                    </div>
-                    <div class="day-input">
-                        <span class="day-label">Lørdag</span>
-                        <input type="text" id="wp-lordag" placeholder="">
-                    </div>
-                    <div class="day-input">
-                        <span class="day-label">Søndag</span>
-                        <input type="text" id="wp-sondag" placeholder="">
-                    </div>
+                <label>Ukeplan (Hvem er hjemme?)</label>
+                <div id="weekplan-structured-container" class="weekplan-inputs">
+                    <!-- Populated by JS: Checkboxes + Note input per day -->
                 </div>
             </div>
 
@@ -522,44 +541,81 @@
         // Existing functions...
         // ... (We assume existing JS is up top, but we need to Add new ones)
 
+        let familyMembers = []; // Populated from get_data
+        const daysOrder = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag'];
+
         async function openSettings() {
             try {
                 const response = await fetch('/get_data');
                 const data = await response.json();
                 document.getElementById('pantry-input').value = data.pantry_text || '';
 
-                // Parse Weekplan
-                // Simple parser that looks for "Day: Content" structure
-                const days = ['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lordag', 'sondag'];
-                const dayMap = {
-                    'mandag': 'mandag', 'tirsdag': 'tirsdag', 'onsdag': 'onsdag', 'torsdag': 'torsdag',
-                    'fredag': 'fredag', 'lørdag': 'lordag', 'søndag': 'sondag'
-                };
+                familyMembers = data.family_members || [];
+                const structuredPlan = data.weekplan_structured || {};
 
-                // Clear fields first
-                days.forEach(d => document.getElementById('wp-' + d).value = '');
-
-                if (data.weekplan_text) {
-                    const lines = data.weekplan_text.split('\n');
-                    lines.forEach(line => {
-                        const parts = line.split(':');
-                        if (parts.length > 1) {
-                            const dayName = parts[0].trim().toLowerCase();
-                            const content = parts.slice(1).join(':').trim();
-
-                            const key = dayMap[dayName];
-                            if (key) {
-                                document.getElementById('wp-' + key).value = content;
-                            }
-                        }
-                    });
-                }
+                renderStructuredWeekplanInputs(structuredPlan);
 
                 document.getElementById('settings-modal').classList.add('open');
             } catch (e) {
                 console.error(e);
                 alert('Kunne ikke laste data.');
             }
+        }
+
+        function renderStructuredWeekplanInputs(currentData) {
+            const container = document.getElementById('weekplan-structured-container');
+            container.innerHTML = '';
+
+            daysOrder.forEach(day => {
+                const dayData = currentData[day] || { present: familyMembers, note: '' };
+                // Default everyone present if no data? Or empty? Let's default all present if it's a new week? 
+                // Actually better to be safe: If key missing, maybe assume all? 
+                // Let's stick to: if missing, empty checked (user must check). 
+                // Or user expectation: usually everyone home. 
+                // Let's rely on data passed. If undefined, we can default all checked for convenience.
+                const checkedList = currentData[day] ? currentData[day].present : familyMembers;
+                const noteVal = currentData[day] ? currentData[day].note : '';
+
+                const dayRow = document.createElement('div');
+                dayRow.className = 'weekplan-day-row';
+
+                // Header
+                const lbl = document.createElement('div');
+                lbl.className = 'day-label-struct';
+                lbl.textContent = day;
+
+                // Checkboxes
+                const checksDiv = document.createElement('div');
+                checksDiv.className = 'members-checks';
+
+                familyMembers.forEach(member => {
+                    const label = document.createElement('label');
+                    label.className = 'member-check-label';
+
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.value = member;
+                    if (checkedList.includes(member)) input.checked = true;
+                    input.dataset.day = day;
+
+                    label.appendChild(input);
+                    label.appendChild(document.createTextNode(member));
+                    checksDiv.appendChild(label);
+                });
+
+                // Note Input
+                const noteInput = document.createElement('input');
+                noteInput.type = 'text';
+                noteInput.className = 'day-note-input';
+                noteInput.placeholder = 'Notat (f.eks. gjester, sen middag)';
+                noteInput.value = noteVal;
+                noteInput.dataset.day = day;
+
+                dayRow.appendChild(lbl);
+                dayRow.appendChild(checksDiv);
+                dayRow.appendChild(noteInput);
+                container.appendChild(dayRow);
+            });
         }
 
         function closeSettings() {
@@ -569,58 +625,51 @@
         async function saveSettings() {
             const pantry = document.getElementById('pantry-input').value;
 
-            // Reconstruct Weekplan String
-            const days = [
-                { id: 'mandag', name: 'Mandag' },
-                { id: 'tirsdag', name: 'Tirsdag' },
-                { id: 'onsdag', name: 'Onsdag' },
-                { id: 'torsdag', name: 'Torsdag' },
-                { id: 'fredag', name: 'Fredag' },
-                { id: 'lordag', name: 'Lørdag' },
-                { id: 'sondag', name: 'Søndag' }
-            ];
+            // Construct Structured Data
+            let structuredData = {};
 
-            let weekplanParts = [];
-            days.forEach(d => {
-                const val = document.getElementById('wp-' + d.id).value.trim();
-                if (val) {
-                    weekplanParts.push(`${d.name}: ${val}`);
-                } else {
-                    weekplanParts.push(`${d.name}:`); // Keep empty days to show structure to AI? Or separate section.
-                    // Actually AI handles "Day: " fine.
-                }
+            const rows = document.querySelectorAll('.weekplan-day-row');
+            rows.forEach(row => {
+                const day = row.querySelector('.day-label-struct').textContent;
+                const note = row.querySelector('.day-note-input').value;
+
+                const checkedInputs = row.querySelectorAll('input[type="checkbox"]:checked');
+                const present = Array.from(checkedInputs).map(cb => cb.value);
+
+                structuredData[day] = {
+                    present: present,
+                    note: note
+                };
             });
-            const weekplan = weekplanParts.join('\n');
 
             try {
                 const response = await fetch('/update_data', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ pantry_text: pantry, weekplan_text: weekplan })
+                    body: JSON.stringify({
+                        pantry_text: pantry,
+                        weekplan_structured: structuredData
+                    })
                 });
                 const data = await response.json();
                 if (data.status === 'ok') {
                     closeSettings();
 
-                    // Update Debug Info immediately
-                    const debugPre = document.getElementById('debug-weekplan');
-                    if (debugPre) debugPre.textContent = weekplan;
-
                     // Optional: Visual confirmation
                     const btn = document.getElementById('settings-btn');
                     btn.style.borderColor = '#2ecc71';
                     setTimeout(() => btn.style.borderColor = '', 2000);
+
+                    // Ideally we should reload to show new icons?
+                    if (confirm("Innstillinger lagret. Vil du laste siden på nytt for å se oppdatert info?")) {
+                        location.reload();
+                    }
                 }
             } catch (e) { alert('Feil ved lagring.'); }
         }
     </script>
 
-    <div class="container debug-info">
-        <details>
-            <summary>Vis Ukeplan-info</summary>
-            <pre id="debug-weekplan">{{ weekplan }}</pre>
-        </details>
-    </div>
+
 </body>
 
 </html>

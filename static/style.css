@@ -650,3 +650,149 @@ select {
     font-size: 0.95rem;
     margin-bottom: 20px;
 }
+
+/* Inspiration Banner */
+.inspiration-banner {
+    background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+    border: 1px solid #ffe082;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.15);
+}
+
+.insp-icon {
+    font-size: 2.5rem;
+    background: #fff;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.insp-content {
+    flex-grow: 1;
+}
+
+.insp-content h3 {
+    margin: 0 0 0.5rem 0;
+    color: #f57f17;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.insp-content p {
+    margin: 0 0 1rem 0;
+    color: #444;
+    font-style: italic;
+}
+
+.small-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    background-color: #fff;
+    border: 2px solid #f57f17;
+    color: #f57f17;
+}
+
+.small-btn:hover {
+    background-color: #f57f17;
+    color: #fff;
+}
+
+/* Presence Icons */
+.presence-bar {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    cursor: default;
+    color: white;
+}
+
+.avatar-pappa {
+    background: #74b9ff;
+    /* Blue */
+}
+
+.avatar-mamma {
+    background: #fd79a8;
+    /* Tasteful Pink */
+}
+
+.avatar-other {
+    background: #ffb8b8;
+    /* Soft Coral/Theme-ish */
+}
+
+.day-note-badge {
+    font-size: 0.8rem;
+    color: #e17055;
+    background: #ffeaa7;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+/* Structured Settings */
+.weekplan-day-row {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    margin-bottom: 10px;
+}
+
+.day-label-struct {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.members-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.member-check-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background: #f1f2f6;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.member-check-label:hover {
+    background: #dfe6e9;
+}
+
+.day-note-input {
+    width: 100%;
+    border: 1px solid #dfe6e9;
+    border-radius: 4px;
+    padding: 6px;
+    font-size: 0.9rem;
+}

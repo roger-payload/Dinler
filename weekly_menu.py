@@ -154,11 +154,11 @@ def read_weekplan():
 
 
 def ask_assistant(pantry_text, meals, weekplan_text):
-	client = OpenAI(api_key=OPENAI_API_KEY)
+    client = OpenAI(api_key=OPENAI_API_KEY)
 
-	meals_json = json.dumps(meals, ensure_ascii=False, indent=2)
+    meals_json = json.dumps(meals, ensure_ascii=False, indent=2)
 
-	user_prompt = f"""Lag en ukesmeny for familien vår.
+    user_prompt = f"""Lag en ukesmeny for familien vår.
 
 Data du har tilgjengelig:
 
@@ -187,59 +187,71 @@ Format:
   "shopping_list": [
     "Vare 1",
     "Vare 2"
-  ]
+  ],
+  "weekly_inspiration": {{
+    "text": "Visste du at det er den internasjonale pannekakedagen på torsdag?",
+    "meal": {{ "name": "Pannekaker", "ingredients": ["Mel", "Melk", "Egg"], "instructions_short": "..." }},
+    "day": "Torsdag",
+    "day_index": 3
+  }}
 }}
+Den ukentlige inspirasjonen skal bør være relatert til en faktisk sesong, merkedag eller bare et godt tips for uken.
 """
 
-	try:
-		thread = client.beta.threads.create()
-		client.beta.threads.messages.create(
-			thread_id=thread.id,
-			role="user",
-			content=user_prompt,
-		)
+    try:
+        thread = client.beta.threads.create()
+        client.beta.threads.messages.create(
+            thread_id=thread.id,
+            role="user",
+            content=user_prompt,
+        )
 
-		run = client.beta.threads.runs.create(
-			thread_id=thread.id,
-			assistant_id=OPENAI_ASSISTANT_ID,
-			additional_instructions="You must output ONLY valid JSON. The JSON must be an object with keys 'menu' (array of 7 days) and 'shopping_list' (array of strings)."
-		)
+        run = client.beta.threads.runs.create(
+            thread_id=thread.id,
+            assistant_id=OPENAI_ASSISTANT_ID,
+            additional_instructions="You must output ONLY valid JSON. The JSON must be an object with keys 'menu', 'shopping_list', and 'weekly_inspiration'."
+        )
 
-		while run.status in ("queued", "in_progress", "cancelling"):
-			time.sleep(1)
-			run = client.beta.threads.runs.retrieve(
-				thread_id=thread.id,
-				run_id=run.id,
-			)
+        while run.status in ("queued", "in_progress", "cancelling"):
+            time.sleep(1)
+            run = client.beta.threads.runs.retrieve(
+                thread_id=thread.id,
+                run_id=run.id,
+            )
 
-		if run.status != "completed":
-			raise RuntimeError(f"Assistant run failed with status {run.status}")
+        if run.status != "completed":
+            raise RuntimeError(f"Assistant run failed with status {run.status}")
 
-		messages = client.beta.threads.messages.list(thread_id=thread.id)
+        messages = client.beta.threads.messages.list(thread_id=thread.id)
 
-		for msg in messages.data:
-			if msg.role == "assistant":
-				for part in msg.content:
-					if part.type == "text":
-						response_text = part.text.value
-						cleaned_text = response_text.replace("```json", "").replace("```", "").strip()
-						try:
-							data = json.loads(cleaned_text)
-							# Validate basic structure
-							if "menu" not in data or "shopping_list" not in data:
-								# Fallback if AI returns just list or wrong format
-								if isinstance(data, list):
-									return {"menu": data, "shopping_list": []}
-								print("DEBUG: Missing keys in response")
-							return data
-						except json.JSONDecodeError:
-							print(f"DEBUG: Failed to parse JSON. Raw response:\n{response_text}")
-							raise
-	except Exception as e:
-		print(f"Error parsing assistant response: {e}")
-		return {"menu": [], "shopping_list": []}
+        for msg in messages.data:
+            if msg.role == "assistant":
+                for part in msg.content:
+                    if part.type == "text":
+                        response_text = part.text.value
+                        cleaned_text = response_text.replace("```json", "").replace("```", "").strip()
+                        try:
+                            data = json.loads(cleaned_text)
+                            # Validate basic structure
+                            if "menu" not in data or "shopping_list" not in data:
+                                # Fallback if AI returns just list or wrong format
+                                if isinstance(data, list):
+                                    return {"menu": data, "shopping_list": []}
+                                print("DEBUG: Missing keys in response")
+                            
+                            # Ensure weekly_inspiration key exists even if empty
+                            if "weekly_inspiration" not in data:
+                                data["weekly_inspiration"] = None
+                            
+                            return data
+                        except json.JSONDecodeError:
+                            print(f"DEBUG: Failed to parse JSON. Raw response:\n{response_text}")
+                            raise
+    except Exception as e:
+        print(f"Error parsing assistant response: {e}")
+        return {"menu": [], "shopping_list": []}
 
-	return {"menu": [], "shopping_list": []}
+    return {"menu": [], "shopping_list": []}
 
 
 def remix_meal(pantry_text, meals, weekplan_text, current_menu, day_to_remix):

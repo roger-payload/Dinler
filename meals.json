@@ -1,199 +1,384 @@
 {
-	"helgemiddager": [
-		{
-			"name": "One pot lasagna",
-			"category": "helg",
-			"ingredients": ["Kjøttdeig", "Løk", "Hvitløk", "Tomatpassata", "Lasagneplater", "Oregano", "Basilikum", "Mozzarella", "Parmesan"],
-			"instructions_short": "Kjøttdeig → stek m/løk + hvitløk → tilsett tomatpassata + krydder → knekk lasagneplater i gryta → kok til mykt → topp med ost → ferdig."
-		},
-		{
-			"name": "Burger med cheddar, bacon og søtpotetfries",
-			"category": "helg",
-			"ingredients": ["Kjøttdeig", "Cheddar", "Bacon", "Burgerbrød", "Søtpotet", "Salat", "Tomat", "Majones"],
-			"instructions_short": "Form burgere → stek → bacon sprø → skjær søtpotetfries → ovn → monter burger m/cheddar + salat → ferdig."
-		},
-		{
-			"name": "Laksetaco",
-			"category": "helg",
-			"ingredients": ["Laks", "Tacokrydder", "Tortilla", "Salat", "Rømme", "Tacosaus", "Nachochips", "Agurk", "Mais"],
-			"instructions_short": "Laks → stek m/tacokrydder → hakk grønt → varm tortillas → topp med rømme + tacosaus + nachochips → ferdig."
-		},
-		{
-			"name": "Hjemmelaget pizza",
-			"category": "helg",
-			"ingredients": ["Pizzadeig", "Tomatsaus", "Ost", "Valgfritt kjøtt", "Paprika", "Løk"],
-			"instructions_short": "Kjevle deig → topp m/saus + ost + fyll → stek varm ovn → ferdig."
-		}
-	],
-
-	"hverdagsmiddager": [
-		{
-			"name": "Laks med asparges, ris og sitronsaus",
-			"category": "hverdag",
-			"ingredients": ["Laks", "Asparges", "Ris", "Fløte", "Sitron", "Smør", "Salt", "Pepper"],
-			"instructions_short": "Laks → stek → asparges i panne → kok ris → fløte + sitron + smør til saus → ferdig."
-		},
-		{
-			"name": "Rask spaghetti bolognese (ferdig saus)",
-			"category": "hverdag",
-			"ingredients": ["Kjøttdeig eller pølse", "Dolmio-saus", "Spaghetti"],
-			"instructions_short": "Stek kjøtt → hell på saus → kok spaghetti → bland → ferdig."
-		}
-	],
-
-	"middager": [
-		{
-			"name": "Sashimi med avokado og mangosalat (pokebowl)",
-			"category": "fisk",
-			"ingredients": ["Laks", "Avokado", "Mango", "Agurk", "Ris", "Soyasaus", "Sesamfrø", "Vårløk"],
-			"instructions_short": "Kok ris → skjær laks + grønt → bland soyasaus + sesam → topp alt i bolle → ferdig."
-		},
-		{
-			"name": "Kjøtt, grønnsaker og brunsaus",
-			"category": "kjøtt",
-			"ingredients": ["Valgfri kjøtttype", "Poteter", "Gulrøtter", "Brokkoli", "Brunsaus"],
-			"instructions_short": "Kok poteter → damp grønt → stek kjøtt → rør sammen saus → ferdig."
-		},
-		{
-			"name": "Kylling, ris og bearnaisesaus",
-			"category": "kylling",
-			"ingredients": ["Kyllingfilet", "Ris", "Bearnaisesaus", "Brokkoli"],
-			"instructions_short": "Kylling → stek → kok ris → damp brokkoli → rør béarnaise → ferdig."
-		},
-		{
-			"name": "Indisk (Saritas glass)",
-			"category": "kylling",
-			"ingredients": ["Kylling", "Saritas sausglass", "Ris", "Koriander"],
-			"instructions_short": "Kylling → stek → hell over saus → kok ris → topp koriander → ferdig."
-		},
-		{
-			"name": "Hjemmelaget spaghetti bolognese",
-			"category": "kjøtt",
-			"ingredients": ["Kjøttdeig", "Løk", "Gulrot", "Selleri", "Hvitløk", "Tomatpassata", "Spaghetti"],
-			"instructions_short": "Stek kjøtt + grønt → tomatpassata → småkok → kok spaghetti → ferdig."
-		},
-		{
-			"name": "Lapskaus",
-			"category": "gryte",
-			"ingredients": ["Kjøtt", "Poteter", "Gulrøtter", "Kålrot", "Løk", "Buljong"],
-			"instructions_short": "Kutt alt → stek lett → buljong → småkok til mykt → ferdig."
-		},
-		{
-			"name": "Pasta carbonara",
-			"category": "pasta",
-			"ingredients": ["Spaghetti", "Bacon", "Egg", "Parmesan", "Pepper"],
-			"instructions_short": "Stek bacon → visp egg + parmesan → kok pasta → bland av varmen → ferdig."
-		},
-		{
-			"name": "Chorizopasta",
-			"category": "pasta",
-			"ingredients": ["Chorizo", "Spaghetti", "Fløte", "Løk", "Spinat"],
-			"instructions_short": "Stek chorizo + løk → fløte → kok spaghetti → bland m/spinat → ferdig."
-		},
-		{
-			"name": "Torsk med soyasmør og ris",
-			"category": "fisk",
-			"ingredients": ["Torsk", "Smør", "Soyasaus", "Ris", "Brokkoli"],
-			"instructions_short": "Kok ris → stek torsk → smelt smør + soyasaus → damp brokkoli → hell soyasmør over → ferdig."
-		},
-		{
-			"name": "Fiskeboller i hvitsaus",
-			"category": "fisk",
-			"ingredients": ["Fiskeboller", "Melk", "Smør", "Mel", "Gulrot", "Poteter", "Syltede rødbeter", "Bacon"],
-			"instructions_short": "Lag hvitsaus → fiskeboller i → kok poteter og gulrot → stek bacon → ferdig, serveres med rødbeter."
-		},
-		{
-			"name": "Fiskepinner med potet og gulrot",
-			"category": "fisk",
-			"ingredients": ["Fiskepinner", "Poteter", "Gulrøtter", "Remulade"],
-			"instructions_short": "Stek fiskepinner → kok poteter → rasp gulrot → ferdig."
-		},
-		{
-			"name": "Koteletter med surkål, rødkål og potet",
-			"category": "kjøtt",
-			"ingredients": ["Koteletter", "Surkål", "Rødkål", "Poteter", "Brunsaus"],
-			"instructions_short": "Koteletter → stek → kok poteter → varm kål → brunsaus → ferdig."
-		},
-		{
-			"name": "Torsk med bacon og ertemos",
-			"category": "fisk",
-			"ingredients": ["Torsk", "Bacon", "Erter", "Smør", "Poteter"],
-			"instructions_short": "Stek torsk → bacon sprø → kok erter + smør til mos → poteter → ferdig."
-		},
-		{
-			"name": "Pad Kra Pao",
-			"category": "asiatisk",
-			"ingredients": ["Kjøttdeig (svin/kylling)", "Hvitløk", "Chili", "Soyasaus", "Fiskesaus", "Sukker", "Basilikum", "Ris"],
-			"instructions_short": "Stek kjøtt m/hvitløk + chili → sausblanding → basilikum → kok ris → ferdig."
-		},
-		{
-			"name": "Pappas ytrefilet av svin, med sitronvinaigrette",
-			"category": "kjøtt",
-			"ingredients": ["ytrefilet", "svin", "honning", "soyasaus", "sitron", "olivenolje", "persille", "appelsin/appelsinskall","Søtpotet","sjalottløk","spinat"],
-			"instructions_short": "Bak søtpotet med olje, salt/pepper → ha i spinat mot slutten → Stek ytrefilet over sjalottløk, drasjert i honning og soyasaus → bland sitronsaft, hakket persille,salt,pepper,appelsinskall → ferdig."
-		},
-		{
-			"name": "Kjøttkaker i brunsaus",
-			"category": "kjøtt",
-			"ingredients": ["Kjøttkaker", "Brunsaus", "Poteter", "Ertestuing", "Tyttebær"],
-			"instructions_short": "Varm kjøttkaker i saus → kok poteter → ertestuing → tyttebær → ferdig."
-		}
-	],
-
-	"nisjemiddager": [
-		{
-			"name": "Sommerkotelett med potetsalat og salat",
-			"category": "sommer",
-			"ingredients": ["Sommerkotelett", "Potetsalat", "Blandet salat"],
-			"instructions_short": "Stek kotelett → legg på potetsalat → frisk salat → ferdig."
-		},
-		{
-			"name": "Grilling variert",
-			"category": "sommer",
-			"ingredients": ["Valgfri kjøtttype", "Grønnsaker til grill", "Marinade"],
-			"instructions_short": "Gni kjøtt i marinade → grill kjøtt + grønt → ferdig."
-		}
-	],
-
-	"darlig_tid": [
-		{
-			"name": "Fjordland ferdigmat",
-			"category": "hurtig",
-			"ingredients": ["Fjordland-måltid"],
-			"instructions_short": "Varm i mikro/ovn → ferdig."
-		},
-		{
-			"name": "Frossenpizza",
-			"category": "hurtig",
-			"ingredients": ["Frossenpizza"],
-			"instructions_short": "Inn i ovn → ferdig."
-		}
-	],
-
-	"pappa_middager": [
-		{
-			"name": "Kyllingvinger",
-			"category": "pappa",
-			"ingredients": ["Kyllingvinger", "Krydderblanding", "Pommes frites"],
-			"instructions_short": "Vinger → krydre → ovn → pommes → ferdig."
-		},
-		{
-			"name": "Kyllinglår",
-			"category": "pappa",
-			"ingredients": ["Kyllinglår", "Krydder", "Ris", "Grønnsaker"],
-			"instructions_short": "Kyllinglår krydres → ovn → kok ris → damp grønt → ferdig."
-		},
-		{
-			"name": "Cowboymiddag",
-			"category": "pappa",
-			"ingredients": ["Tomatbønner", "Makaroni", "Bacon", "Pølse"],
-			"instructions_short": "Stek alt sammen, kok Makaroni, bland alt sammen og hell bønner med saus over. Prima"
-		},
-		{
-			"name": "Pytt i panne",
-			"category": "pappa",
-			"ingredients": ["Pytt-i-panne-miks", "Egg", "Ketchup"],
-			"instructions_short": "Stek pytt → speilegg → ketchup → ferdig."
-		}
-	]
+  "darlig_tid": [
+    {
+      "category": "hurtig",
+      "ingredients": [
+        "Fjordland-måltid"
+      ],
+      "instructions_short": "Varm i mikro/ovn → ferdig.",
+      "name": "Fjordland ferdigmat"
+    },
+    {
+      "category": "hurtig",
+      "ingredients": [
+        "Frossenpizza"
+      ],
+      "instructions_short": "Inn i ovn → ferdig.",
+      "name": "Frossenpizza"
+    }
+  ],
+  "helgemiddager": [
+    {
+      "category": "helg",
+      "ingredients": [
+        "Kjøttdeig",
+        "Løk",
+        "Hvitløk",
+        "Tomatpassata",
+        "Lasagneplater",
+        "Oregano",
+        "Basilikum",
+        "Mozzarella",
+        "Parmesan"
+      ],
+      "instructions_short": "Kjøttdeig → stek m/løk + hvitløk → tilsett tomatpassata + krydder → knekk lasagneplater i gryta → kok til mykt → topp med ost → ferdig.",
+      "name": "One pot lasagna"
+    },
+    {
+      "category": "helg",
+      "ingredients": [
+        "Kjøttdeig",
+        "Cheddar",
+        "Bacon",
+        "Burgerbrød",
+        "Søtpotet",
+        "Salat",
+        "Tomat",
+        "Majones"
+      ],
+      "instructions_short": "Form burgere → stek → bacon sprø → skjær søtpotetfries → ovn → monter burger m/cheddar + salat → ferdig.",
+      "name": "Burger med cheddar, bacon og søtpotetfries"
+    },
+    {
+      "category": "helg",
+      "ingredients": [
+        "Laks",
+        "Tacokrydder",
+        "Tortilla",
+        "Salat",
+        "Rømme",
+        "Tacosaus",
+        "Nachochips",
+        "Agurk",
+        "Mais"
+      ],
+      "instructions_short": "Laks → stek m/tacokrydder → hakk grønt → varm tortillas → topp med rømme + tacosaus + nachochips → ferdig.",
+      "name": "Laksetaco"
+    },
+    {
+      "category": "helg",
+      "ingredients": [
+        "Pizzadeig",
+        "Tomatsaus",
+        "Ost",
+        "Valgfritt kjøtt",
+        "Paprika",
+        "Løk"
+      ],
+      "instructions_short": "Kjevle deig → topp m/saus + ost + fyll → stek varm ovn → ferdig.",
+      "name": "Hjemmelaget pizza"
+    },
+    {
+      "name": "Pappas ytrefilet av svin, med sitronvinaigrette",
+      "category": "helg",
+      "ingredients": [
+        "Ytrefilet",
+        "Svin",
+        "Honning",
+        "Soyasaus",
+        "Sitron",
+        "Olivenolje",
+        "Persille",
+        "Appelsin/appelsinskall",
+        "Søtpotet",
+        "Sjalottløk",
+        "Spinat"
+      ],
+      "instructions_short": "Bak søtpotet med olje, salt/pepper → ha i spinat mot slutten → Stek ytrefilet over sjalottløk, drasjert i honning og soyasaus → bland sitronsaft, hakket persille,salt,pepper,appelsinskall → ferdig."
+    }
+  ],
+  "hverdagsmiddager": [
+    {
+      "category": "hverdag",
+      "ingredients": [
+        "Laks",
+        "Asparges",
+        "Ris",
+        "Fløte",
+        "Sitron",
+        "Smør",
+        "Salt",
+        "Pepper"
+      ],
+      "instructions_short": "Laks → stek → asparges i panne → kok ris → fløte + sitron + smør til saus → ferdig.",
+      "name": "Laks med asparges, ris og sitronsaus"
+    },
+    {
+      "category": "hverdag",
+      "ingredients": [
+        "Kjøttdeig eller pølse",
+        "Dolmio-saus",
+        "Spaghetti"
+      ],
+      "instructions_short": "Stek kjøtt → hell på saus → kok spaghetti → bland → ferdig.",
+      "name": "Rask spaghetti bolognese (ferdig saus)"
+    }
+  ],
+  "middager": [
+    {
+      "category": "fisk",
+      "ingredients": [
+        "Laks",
+        "Avokado",
+        "Mango",
+        "Agurk",
+        "Ris",
+        "Soyasaus",
+        "Sesamfrø",
+        "Vårløk"
+      ],
+      "instructions_short": "Kok ris → skjær laks + grønt → bland soyasaus + sesam → topp alt i bolle → ferdig.",
+      "name": "Sashimi med avokado og mangosalat (pokebowl)"
+    },
+    {
+      "category": "kjøtt",
+      "ingredients": [
+        "Valgfri kjøtttype",
+        "Poteter",
+        "Gulrøtter",
+        "Brokkoli",
+        "Brunsaus"
+      ],
+      "instructions_short": "Kok poteter → damp grønt → stek kjøtt → rør sammen saus → ferdig.",
+      "name": "Kjøtt, grønnsaker og brunsaus"
+    },
+    {
+      "category": "kylling",
+      "ingredients": [
+        "Kyllingfilet",
+        "Ris",
+        "Bearnaisesaus",
+        "Brokkoli"
+      ],
+      "instructions_short": "Kylling → stek → kok ris → damp brokkoli → rør béarnaise → ferdig.",
+      "name": "Kylling, ris og bearnaisesaus"
+    },
+    {
+      "category": "kylling",
+      "ingredients": [
+        "Kylling",
+        "Saritas sausglass",
+        "Ris",
+        "Koriander"
+      ],
+      "instructions_short": "Kylling → stek → hell over saus → kok ris → topp koriander → ferdig.",
+      "name": "Indisk (Saritas glass)"
+    },
+    {
+      "category": "kjøtt",
+      "ingredients": [
+        "Kjøttdeig",
+        "Løk",
+        "Gulrot",
+        "Selleri",
+        "Hvitløk",
+        "Tomatpassata",
+        "Spaghetti"
+      ],
+      "instructions_short": "Stek kjøtt + grønt → tomatpassata → småkok → kok spaghetti → ferdig.",
+      "name": "Hjemmelaget spaghetti bolognese"
+    },
+    {
+      "category": "gryte",
+      "ingredients": [
+        "Kjøtt",
+        "Poteter",
+        "Gulrøtter",
+        "Kålrot",
+        "Løk",
+        "Buljong"
+      ],
+      "instructions_short": "Kutt alt → stek lett → buljong → småkok til mykt → ferdig.",
+      "name": "Lapskaus"
+    },
+    {
+      "category": "pasta",
+      "ingredients": [
+        "Spaghetti",
+        "Bacon",
+        "Egg",
+        "Parmesan",
+        "Pepper"
+      ],
+      "instructions_short": "Stek bacon → visp egg + parmesan → kok pasta → bland av varmen → ferdig.",
+      "name": "Pasta carbonara"
+    },
+    {
+      "category": "pasta",
+      "ingredients": [
+        "Chorizo",
+        "Spaghetti",
+        "Fløte",
+        "Løk",
+        "Spinat"
+      ],
+      "instructions_short": "Stek chorizo + løk → fløte → kok spaghetti → bland m/spinat → ferdig.",
+      "name": "Chorizopasta"
+    },
+    {
+      "category": "fisk",
+      "ingredients": [
+        "Torsk",
+        "Smør",
+        "Soyasaus",
+        "Ris",
+        "Brokkoli"
+      ],
+      "instructions_short": "Kok ris → stek torsk → smelt smør + soyasaus → damp brokkoli → hell soyasmør over → ferdig.",
+      "name": "Torsk med soyasmør og ris"
+    },
+    {
+      "category": "fisk",
+      "ingredients": [
+        "Fiskeboller",
+        "Melk",
+        "Smør",
+        "Mel",
+        "Gulrot",
+        "Poteter",
+        "Syltede rødbeter",
+        "Bacon"
+      ],
+      "instructions_short": "Lag hvitsaus → fiskeboller i → kok poteter og gulrot → stek bacon → ferdig, serveres med rødbeter.",
+      "name": "Fiskeboller i hvitsaus"
+    },
+    {
+      "category": "fisk",
+      "ingredients": [
+        "Fiskepinner",
+        "Poteter",
+        "Gulrøtter",
+        "Remulade"
+      ],
+      "instructions_short": "Stek fiskepinner → kok poteter → rasp gulrot → ferdig.",
+      "name": "Fiskepinner med potet og gulrot"
+    },
+    {
+      "category": "kjøtt",
+      "ingredients": [
+        "Koteletter",
+        "Surkål",
+        "Rødkål",
+        "Poteter",
+        "Brunsaus"
+      ],
+      "instructions_short": "Koteletter → stek → kok poteter → varm kål → brunsaus → ferdig.",
+      "name": "Koteletter med surkål, rødkål og potet"
+    },
+    {
+      "category": "fisk",
+      "ingredients": [
+        "Torsk",
+        "Bacon",
+        "Erter",
+        "Smør",
+        "Poteter"
+      ],
+      "instructions_short": "Stek torsk → bacon sprø → kok erter + smør til mos → poteter → ferdig.",
+      "name": "Torsk med bacon og ertemos"
+    },
+    {
+      "category": "asiatisk",
+      "ingredients": [
+        "Kjøttdeig (svin/kylling)",
+        "Hvitløk",
+        "Chili",
+        "Soyasaus",
+        "Fiskesaus",
+        "Sukker",
+        "Basilikum",
+        "Ris"
+      ],
+      "instructions_short": "Stek kjøtt m/hvitløk + chili → sausblanding → basilikum → kok ris → ferdig.",
+      "name": "Pad Kra Pao"
+    },
+    {
+      "category": "kjøtt",
+      "ingredients": [
+        "Kjøttkaker",
+        "Brunsaus",
+        "Poteter",
+        "Ertestuing",
+        "Tyttebær"
+      ],
+      "instructions_short": "Varm kjøttkaker i saus → kok poteter → ertestuing → tyttebær → ferdig.",
+      "name": "Kjøttkaker i brunsaus"
+    }
+  ],
+  "nisjemiddager": [
+    {
+      "category": "sommer",
+      "ingredients": [
+        "Sommerkotelett",
+        "Potetsalat",
+        "Blandet salat"
+      ],
+      "instructions_short": "Stek kotelett → legg på potetsalat → frisk salat → ferdig.",
+      "name": "Sommerkotelett med potetsalat og salat"
+    },
+    {
+      "category": "sommer",
+      "ingredients": [
+        "Valgfri kjøtttype",
+        "Grønnsaker til grill",
+        "Marinade"
+      ],
+      "instructions_short": "Gni kjøtt i marinade → grill kjøtt + grønt → ferdig.",
+      "name": "Grilling variert"
+    }
+  ],
+  "pappa_middager": [
+    {
+      "category": "pappa",
+      "ingredients": [
+        "Kyllingvinger",
+        "Krydderblanding",
+        "Pommes frites"
+      ],
+      "instructions_short": "Vinger → krydre → ovn → pommes → ferdig.",
+      "name": "Kyllingvinger"
+    },
+    {
+      "category": "pappa",
+      "ingredients": [
+        "Kyllinglår",
+        "Krydder",
+        "Ris",
+        "Grønnsaker"
+      ],
+      "instructions_short": "Kyllinglår krydres → ovn → kok ris → damp grønt → ferdig.",
+      "name": "Kyllinglår"
+    },
+    {
+      "category": "pappa",
+      "ingredients": [
+        "Tomatbønner",
+        "Makaroni",
+        "Bacon",
+        "Pølse"
+      ],
+      "instructions_short": "Stek alt sammen, kok Makaroni, bland alt sammen og hell bønner med saus over. Prima",
+      "name": "Cowboymiddag"
+    },
+    {
+      "category": "pappa",
+      "ingredients": [
+        "Pytt-i-panne-miks",
+        "Egg",
+        "Ketchup"
+      ],
+      "instructions_short": "Stek pytt → speilegg → ketchup → ferdig.",
+      "name": "Pytt i panne"
+    }
+  ]
 }
